@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love Letter ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    width:220px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff1744;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-left:8px;
+}
+
+button:hover{
+    background:#d5002d;
+}
+
+#letter{
+    display:none;
+    background:white;
+    color:#444;
+    max-width:500px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+    animation:fadeIn 1.5s;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.heart{
+    position:fixed;
+    color:red;
+    font-size:25px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="login">
+
+<h1>🔒 Secret Love Letter</h1>
+
+<p>Enter the secret password ❤️</p>
+
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="openLetter()">Open</button>
+
+</div>
+
+<div id="letter">
+
+<h1>💌 To Someone Special 💌</h1>
+
+<p>
+Hey ❤️,
+</p>
+
+<p>
+I just wanted to remind you how much you mean to me.
+Every smile, every laugh, and every moment with you makes life a little brighter.
+No matter what happens, I hope you always remember how special you are.
+</p>
+
+<p>
+Thank you for being you. ❤️
+</p>
+
+<h2>Forever Yours 💖</h2>
+
+</div>
+
+<script>
+function openLetter(){
+    if(document.getElementById("pass").value==="forever"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("letter").style.display="block";
+
+        for(let i=0;i<40;i++){
+            let heart=document.createElement("div");
+            heart.innerHTML="❤️";
+            heart.className="heart";
+            heart.style.left=Math.random()*100+"vw";
+            heart.style.animationDuration=(Math.random()*3+3)+"s";
+            heart.style.fontSize=(Math.random()*20+15)+"px";
+            document.body.appendChild(heart);
+        }
+
+    }else{
+        alert("❌ Wrong password!");
+    }
+}
+</script>
+
+</body>
+</html>
